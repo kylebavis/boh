@@ -4,7 +4,7 @@
 # Runs on the builder's native architecture and cross-compiles to $TARGETARCH.
 # QEMU-emulated .NET builds take 20-40 minutes; this takes the same time as a
 # native build regardless of which architecture is being produced.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0@sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d AS build
 ARG TARGETARCH
 WORKDIR /src
 
@@ -36,7 +36,7 @@ RUN mkdir /app/own \
     && if [ -e web.config ]; then mv web.config /app/own/; fi
 
 # ---- runtime --------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine@sha256:d39b72ad1534fa0faf52b488bffb0762df7ba269d120f0338713d4dda2a41bf5 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine@sha256:2ed709f1f77e0d3fd033bbf28d8b183ad636e0fe7aae11eb6a58c78b5d5ea11c AS runtime
 
 # Pinned so an image rebuild cannot silently change importer behavior, and kept in a
 # requirements file so Dependabot can see the version and raise the upgrade as a PR.
